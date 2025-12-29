@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master Pro ⚡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="logo-container">
+                <div class="logo-ring"></div>
+                <div class="logo-ring"></div>
+                <div class="logo-ring"></div>
+                <div class="logo-text">Q</div>
+            </div>
+            <h1 class="title">
+                <span class="title-word">Quiz</span>
+                <span class="title-word">Master</span>
+                <span class="title-word">Pro</span>
+            </h1>
+            <p class="subtitle">Test Your HTML & CSS Knowledge</p>
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">⚡</span>
+                    <span>20 Questions</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🎯</span>
+                    <span>Instant Feedback</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🏆</span>
+                    <span>Track Score</span>
+                </div>
+            </div>
+            <button id="start-btn" class="btn btn-primary">
+                <span>Start Quiz</span>
+                <span class="btn-shine"></span>
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="header-top">
+                    <div class="question-counter">
+                        <span class="counter-current" id="current-q">1</span>
+                        <span class="counter-divider">/</span>
+                        <span class="counter-total">20</span>
+                    </div>
+                    <div class="timer-display">
+                        <span class="timer-icon">⏱️</span>
+                        <span id="timer">00:00</span>
+                    </div>
+                    <div class="score-display">
+                        <span class="score-icon">⭐</span>
+                        <span id="score">0</span>
+                    </div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-card">
+                    <h2 id="question" class="question"></h2>
+                </div>
+                <div id="options" class="options"></div>
+            </div>
+
+            <button id="next-btn" class="btn btn-primary btn-next" style="display: none;">
+                <span>Next Question</span>
+                <span class="arrow">→</span>
+            </button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-trophy">
+                <div class="trophy-glow"></div>
+                <div class="trophy-icon">🏆</div>
+            </div>
+            
+            <h2 class="result-title">Quiz Complete!</h2>
+            
+            <div class="score-circle">
+                <svg class="score-ring" viewBox="0 0 200 200">
+                    <defs>
+                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#0099ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00ff88;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="score-ring-bg" cx="100" cy="100" r="85"></circle>
+                    <circle id="score-ring-progress" class="score-ring-fill" cx="100" cy="100" r="85"></circle>
+                </svg>
+                <div class="score-content">
+                    <span id="final-score" class="final-score">0</span>
+                    <span class="score-total">/20</span>
+                </div>
+            </div>
+            
+            <p id="result-message" class="result-message"></p>
+            
+            <div class="result-stats">
+                <div class="stat-card">
+                    <div class="stat-icon correct-icon">✓</div>
+                    <span class="stat-value" id="correct-answers">0</span>
+                    <span class="stat-label">Correct</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon wrong-icon">✗</div>
+                    <span class="stat-value" id="wrong-answers">0</span>
+                    <span class="stat-label">Wrong</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon accuracy-icon">%</div>
+                    <span class="stat-value" id="accuracy">0%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+            </div>
+            
+            <button id="restart-btn" class="btn btn-primary">
+                <span>Try Again</span>
+                <span class="btn-shine"></span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
